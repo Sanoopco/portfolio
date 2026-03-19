@@ -1,0 +1,32 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+main {
+  flex: 1;
+}
+
+/* ── Mouse spotlight ── */
+/* A soft radial glow that follows the cursor across the whole page */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 240, 255, 0.06),
+    transparent 70%
+  );
+  transition: background 0.08s ease;
+}
+
+/* Ensure sections sit above the spotlight layer */
+main > * {
+  position: relative;
+  z-index: 1;
+}

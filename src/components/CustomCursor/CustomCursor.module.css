@@ -1,0 +1,78 @@
+/* Hide the default OS cursor on the whole page */
+:global(body) {
+  cursor: none;
+}
+
+:global(a),
+:global(button) {
+  cursor: none;
+}
+
+/* ── Shared base ── */
+.dot,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* ── Inner dot ── */
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-cyan);
+  margin-left: -4px;
+  margin-top: -4px;
+  box-shadow: 0 0 8px var(--accent-cyan), 0 0 14px var(--accent-cyan);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.dotHover {
+  background: var(--accent-lime);
+  box-shadow: 0 0 10px var(--accent-lime), 0 0 20px var(--accent-lime);
+  transform: scale(1.6);
+}
+
+/* ── Outer ring ── */
+.ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(0, 240, 255, 0.55);
+  margin-left: -18px;
+  margin-top: -18px;
+  background: transparent;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    margin 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.ringHover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: rgba(0, 255, 136, 0.7);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.ringClick {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-color: rgba(0, 240, 255, 0.9);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+/* ── When cursor leaves window ── */
+.hidden {
+  opacity: 0;
+}
