@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Github, Linkedin, Twitter, Mail, MapPin, Coffee } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 import styles from './Contact.module.css';
 
 const socialLinks = [
@@ -10,9 +11,11 @@ const socialLinks = [
 ];
 
 const Contact = () => {
+  const form = useRef();
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -21,11 +24,24 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    // Simulate a short send delay
-    await new Promise((res) => setTimeout(res, 1400));
-    setSending(false);
-    setSent(true);
-    setFormData({ name: '', email: '', message: '' });
+    setError(false);
+
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        form.current,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+      
+      setSent(true);
+      setFormData({ name: '', email: '', message: '' });
+    } catch (err) {
+      console.error('Email send failed:', err);
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -61,8 +77,8 @@ const Contact = () => {
             <div className={styles.detailList}>
               <div className={styles.detailItem}>
                 <Mail size={16} className={styles.detailIcon} />
-                <a href="mailto:sanoop@example.com" className={styles.detailLink}>
-                  sanoop@example.com
+                <a href="mailto:sanoopsundaran12@gmail.com" className={styles.detailLink}>
+                  sanoopsundaran12@gmail.com
                 </a>
               </div>
               <div className={styles.detailItem}>
@@ -117,7 +133,7 @@ const Contact = () => {
                 </button>
               </motion.div>
             ) : (
-              <form className={styles.form} onSubmit={handleSubmit} noValidate>
+              <form ref={form} className={styles.form} onSubmit={handleSubmit} noValidate>
                 <div className={styles.fieldGroup}>
                   <label className={styles.label} htmlFor="contact-name">
                     <span className="font-mono" style={{ color: 'var(--accent-cyan)' }}>01.</span> Name
@@ -186,6 +202,11 @@ const Contact = () => {
                     </>
                   )}
                 </motion.button>
+                {error && (
+                  <p className={styles.errorMessage}>
+                    Something went wrong. Please try again or email me directly.
+                  </p>
+                )}
               </form>
             )}
           </motion.div>

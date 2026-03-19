@@ -196,6 +196,14 @@
   to { transform: rotate(360deg); }
 }
 
+.errorMessage {
+  color: var(--accent-error);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: -0.5rem;
+  font-weight: 500;
+}
+
 /* ─── Success State ─── */
 .successState {
   display: flex;
