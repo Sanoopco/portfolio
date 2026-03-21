@@ -17,6 +17,8 @@
   align-items: center;
   justify-content: center;
   position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
 }
 
 .hexagonWrapper {
@@ -81,6 +83,18 @@
   letter-spacing: 1px;
 }
 
+.cursor {
+  display: inline-block;
+  color: var(--accent-cyan);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 .textColumn {
   display: flex;
   flex-direction: column;
@@ -127,9 +141,10 @@
 }
 
 .statCard:hover {
-  border-color: rgba(0, 240, 255, 0.3);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-color: var(--accent-cyan);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 240, 255, 0.15);
+  background: rgba(0, 240, 255, 0.05);
 }
 
 .statValue {

@@ -4,6 +4,32 @@ import { Download, Mail } from 'lucide-react';
 import styles from './Hero.module.css';
 
 const Hero = () => {
+  const roles = ['Full Stack Developer', 'Problem Solver', 'Open Source Contributor', 'Performance Obsessive'];
+  const [roleIndex, setRoleIndex] = React.useState(0);
+  const [currentText, setCurrentText] = React.useState('');
+  const [isDeleting, setIsDeleting] = React.useState(false);
+
+  React.useEffect(() => {
+    const timeout = setTimeout(() => {
+      const currentRole = roles[roleIndex];
+      
+      if (!isDeleting) {
+        setCurrentText(currentRole.substring(0, currentText.length + 1));
+        if (currentText === currentRole) {
+          setTimeout(() => setIsDeleting(true), 2000);
+        }
+      } else {
+        setCurrentText(currentRole.substring(0, currentText.length - 1));
+        if (currentText === '') {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    }, isDeleting ? 50 : 100);
+
+    return () => clearTimeout(timeout);
+  }, [currentText, isDeleting, roleIndex]);
+
   return (
     <section className={styles.hero}>
       <div className={`container ${styles.heroContainer}`}>
@@ -23,7 +49,10 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            <span className={styles.glitch} data-text="Problem Solver">Problem Solver</span>
+            <span className={styles.glitch} data-text={currentText}>
+              {currentText}
+              <span className={styles.cursor}></span>
+            </span>
           </motion.div>
           
           <motion.p 

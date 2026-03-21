@@ -43,6 +43,24 @@
   box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
   letter-spacing: 2px;
   text-transform: uppercase;
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background-color: var(--accent-lime);
+  margin-left: 4px;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .description {

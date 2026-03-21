@@ -5,8 +5,8 @@ import emailjs from '@emailjs/browser';
 import styles from './Contact.module.css';
 
 const socialLinks = [
-  { icon: Github, label: 'GitHub', href: 'https://github.com/', color: 'cyan' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/', color: 'lime' },
+  { icon: Github, label: 'GitHub', href: 'https://github.com/Sanoopco', color: 'cyan' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/sanoopsundaran1', color: 'lime' },
   { icon: Twitter, label: 'Twitter / X', href: 'https://twitter.com/', color: 'cyan' },
 ];
 
@@ -33,7 +33,7 @@ const Contact = () => {
         form.current,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       );
-      
+
       setSent(true);
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
